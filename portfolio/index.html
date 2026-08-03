@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laziz Mahmudov — Frontend Dasturchi</title>
+<meta name="description" content="Laziz Mahmudov — Frontend dasturchi. React, JavaScript, Tailwind CSS va zamonaviy web texnologiyalar yordamida chiroyli va funksional veb-ilovalar yarataman.">
+<meta name="theme-color" content="#080c18">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Laziz Mahmudov — Frontend Dasturchi">
+<meta property="og:description" content="React, JavaScript, Tailwind CSS va zamonaviy web texnologiyalar yordamida chiroyli va funksional veb-ilovalar yarataman.">
+<!-- Favicon set: fixes the default /favicon.ico 404 by explicitly declaring every icon the browser/OS might request -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ═══════════════ RESET & BASE ═══════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg-secondary)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg-secondary)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+body{font-family:'Inter',sans-serif;background:var(--bg-primary);color:var(--text-primary);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background-color .4s ease,color .4s ease}
+img{display:block;max-width:100%;height:auto}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,.slider-dot:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:2000;background:var(--accent);color:#080c18;padding:12px 20px;border-radius:10px;font-weight:700;font-size:13px;transition:top .3s ease}
+.skip-link:focus{top:16px}
+
+/* ═══════════════ THEME VARIABLES ═══════════════ */
+[data-theme="dark"]{
+  --bg-primary:#080c18;--bg-secondary:#0e1424;--bg-tertiary:#151d30;
+  --bg-card:#111827;--text-primary:#eef0f6;--text-secondary:#7d879e;
+  --text-tertiary:#4a5268;--border-color:rgba(255,255,255,.07);
+  --glass-bg:rgba(14,20,36,.65);--glass-border:rgba(255,255,255,.09);
+  --accent:#c6f91f;--accent-hover:#d4ff4a;--accent-dim:rgba(198,249,31,.1);
+  --accent-glow:rgba(198,249,31,.25);--shadow-sm:0 2px 8px rgba(0,0,0,.3);
+  --shadow-md:0 8px 30px rgba(0,0,0,.4);--shadow-lg:0 20px 60px rgba(0,0,0,.5);
+  --nav-bg:rgba(8,12,24,.82);--overlay:rgba(8,12,24,.6);
+  --slide-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06),0 0 100px -30px rgba(198,249,31,.15);
+}
+[data-theme="light"]{
+  --bg-primary:#f8f8fa;--bg-secondary:#f0f0f3;--bg-tertiary:#e8e8ec;
+  --bg-card:#ffffff;--text-primary:#1a1a2e;--text-secondary:#5a5a72;
+  --text-tertiary:#9a9ab0;--border-color:rgba(0,0,0,.08);
+  --glass-bg:rgba(255,255,255,.6);--glass-border:rgba(0,0,0,.08);
+  --accent:#0d7a2b;--accent-hover:#0a9434;--accent-dim:rgba(13,122,43,.08);
+  --accent-glow:rgba(13,122,43,.15);--shadow-sm:0 2px 8px rgba(0,0,0,.06);
+  --shadow-md:0 8px 30px rgba(0,0,0,.08);--shadow-lg:0 20px 60px rgba(0,0,0,.1);
+  --nav-bg:rgba(248,248,250,.82);--overlay:rgba(248,248,250,.5);
+  --slide-shadow:0 30px 80px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.06),0 0 60px -20px rgba(13,122,43,.1);
+}
+
+/* ═══════════════ NAVBAR ═══════════════ */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 48px;height:72px;display:flex;align-items:center;justify-content:space-between;background:transparent;backdrop-filter:blur(0px);transition:all .4s ease}
+.navbar.scrolled{background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border-color);box-shadow:var(--shadow-sm)}
+.nav-logo{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;letter-spacing:-.5px;color:var(--text-primary);transition:color .4s ease}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-link{font-size:13px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:var(--text-secondary);position:relative;padding:4px 0;transition:color .3s ease}
+.nav-link::after{content:'';position:absolute;bottom:-2px;left:50%;width:0;height:2px;background:var(--accent);transition:all .35s cubic-bezier(.16,1,.3,1);transform:translateX(-50%);border-radius:1px}
+.nav-link:hover,.nav-link.active{color:var(--text-primary)}
+.nav-link.active::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:16px}
+.theme-toggle{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:16px;background:var(--bg-tertiary);border:1px solid var(--border-color);transition:all .4s ease}
+.theme-toggle:hover{color:var(--accent);border-color:var(--accent)}
+.nav-mobile-btn{display:none;width:40px;height:40px;border-radius:12px;align-items:center;justify-content:center;color:var(--text-primary);font-size:18px;background:var(--bg-tertiary);border:1px solid var(--border-color)}
+.lang-switch{display:flex;align-items:center;padding:3px;border-radius:12px;background:var(--bg-tertiary);border:1px solid var(--border-color);gap:2px}
+.lang-btn{padding:6px 12px;border-radius:9px;font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--text-secondary);transition:all .3s ease}
+.lang-btn:hover{color:var(--text-primary)}
+.lang-btn.active{background:var(--accent);color:#080c18}
+.mobile-nav .lang-switch{padding:4px;border-radius:14px}
+.mobile-nav .lang-btn{padding:8px 18px;font-size:13px}
+.ai-image-note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;font-size:11px;font-weight:500;letter-spacing:.3px;color:var(--text-tertiary);opacity:.85}
+.ai-image-note i{color:var(--accent);font-size:11px}
+
+/* ═══════════════ SECTIONS BASE ═══════════════ */
+.section{min-height:100vh;position:relative}
+.section-number{position:absolute;font-family:'Space Grotesk',sans-serif;font-size:clamp(120px,18vw,280px);font-weight:800;color:var(--accent-dim);line-height:.85;pointer-events:none;user-select:none;z-index:0;letter-spacing:-8px}
+
+/* ═══════════════ HOME ═══════════════ */
+.home{display:flex;align-items:center;padding:0 48px;padding-top:72px;min-height:100vh}
+.home-left{width:47%;position:relative;z-index:2;padding-right:40px;flex-shrink:0}
+.home-greeting{font-size:14px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.home-greeting::before{content:'';width:40px;height:2px;background:var(--accent);display:inline-block}
+.home-name{font-family:'Space Grotesk',sans-serif;font-size:clamp(40px,4.8vw,68px);font-weight:800;line-height:1.02;letter-spacing:-2px;margin-bottom:12px}
+.home-name .accent{color:var(--accent);display:inline-block}
+.home-role{font-size:clamp(15px,1.8vw,21px);font-weight:300;color:var(--text-secondary);margin-bottom:24px}
+.home-bio{font-size:15px;color:var(--text-tertiary);line-height:1.8;margin-bottom:36px;max-width:420px}
+.home-buttons{display:flex;gap:14px;margin-bottom:40px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:14px;font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:all .35s cubic-bezier(.16,1,.3,1);border:1.5px solid transparent}
+.btn-primary{background:var(--accent);color:#080c18;border-color:var(--accent)}
+.btn-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 25px var(--accent-glow)}
+.btn-outline{border-color:var(--border-color);color:var(--text-primary);background:var(--glass-bg);backdrop-filter:blur(10px)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.home-socials{display:flex;gap:12px}
+.social-link{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-color);color:var(--text-tertiary);font-size:16px;transition:all .3s ease}
+.social-link:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-3px);box-shadow:0 6px 20px var(--accent-glow)}
+
+/* ═══════════════ HERO 3D SLIDER ═══════════════ */
+.home-right{width:53%;position:relative;display:flex;align-items:center;justify-content:center;padding:24px}
+.slider-viewport{width:100%;max-width:340px;margin:0 auto;position:relative}
+.slider-container{width:100%;aspect-ratio:3/4;position:relative;perspective:1500px;perspective-origin:50% 50%;transform-style:preserve-3d}
+@keyframes galleryFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.slider-container.floating{animation:galleryFloat 5s ease-in-out infinite}
+
+.slide{position:absolute;inset:0;border-radius:24px;overflow:hidden;will-change:transform,opacity;transition:transform .85s cubic-bezier(.23,1,.32,1),opacity .85s cubic-bezier(.23,1,.32,1),box-shadow .85s ease;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:transform .12s ease-out;pointer-events:none}
+/* Glass reflection on active slide */
+.slide::after{content:'';position:absolute;inset:0;border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.1) 0%,transparent 35%,transparent 65%,rgba(255,255,255,.04) 100%);pointer-events:none;z-index:2;opacity:0;transition:opacity .6s ease}
+.slide.slide-active::after{opacity:1}
+.slide.slide-active{box-shadow:var(--slide-shadow);z-index:5!important}
+
+/* Slider controls */
+.slider-controls-wrap{display:flex;align-items:center;justify-content:space-between;margin-top:20px;position:relative;z-index:20}
+.slider-arrows{display:flex;gap:10px}
+.slider-arrow{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--glass-bg);backdrop-filter:blur(16px);border:1px solid var(--glass-border);color:var(--text-primary);font-size:16px;transition:all .3s ease}
+.slider-arrow:hover{background:var(--accent);color:#080c18;border-color:var(--accent);transform:scale(1.05)}
+.slide-indicator{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--text-secondary);letter-spacing:2px}
+.slide-indicator .current-num{color:var(--accent);font-size:22px}
+/* Progress bar */
+.slider-progress{flex:1;height:2px;background:var(--border-color);border-radius:1px;margin:0 20px;overflow:hidden}
+.slider-progress-fill{height:100%;width:0%;background:var(--accent);border-radius:1px}
+.slider-progress-fill.running{width:100%;transition:width 5s linear}
+/* Dots */
+.slider-dots{display:flex;gap:8px;justify-content:center;margin-top:14px;position:relative;z-index:20}
+.slider-dot{width:8px;height:8px;border-radius:50%;background:var(--text-tertiary);transition:all .4s ease;cursor:pointer}
+.slider-dot.active{background:var(--accent);width:28px;border-radius:4px}
+
+/* ═══════════════ ABOUT ═══════════════ */
+.about{display:flex;flex-direction:column;justify-content:center;padding:100px 48px 60px}
+.about .section-number{top:-20px;right:-20px}
+.about-content{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;position:relative;z-index:1}
+.about-label{font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.about-headline{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,3.8vw,50px);font-weight:700;line-height:1.1;letter-spacing:-1.5px;margin-bottom:28px}
+.about-headline .highlight{color:var(--accent);font-style:italic;font-weight:500}
+.about-text{font-size:15px;color:var(--text-secondary);line-height:1.9;margin-bottom:32px}
+.about-text p+p{margin-top:16px}
+.about-image-wrapper{position:relative}
+.about-image{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:20px;box-shadow:var(--shadow-md);background:var(--bg-tertiary)}
+.about-image-accent{position:absolute;bottom:-12px;right:-12px;width:100%;height:100%;border:2px solid var(--accent);border-radius:20px;z-index:-1;opacity:.3}
+.about-timeline{margin-top:8px}
+.timeline-item{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--border-color)}
+.timeline-item:last-child{border-bottom:none}
+.timeline-year{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:var(--accent);min-width:100px;padding-top:2px}
+.timeline-info h4{font-size:15px;font-weight:600;margin-bottom:4px}
+.timeline-info p{font-size:13px;color:var(--text-tertiary);line-height:1.5}
+.about-counters{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;position:relative;z-index:1}
+.counter-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:18px;padding:24px;text-align:center;position:relative;overflow:hidden;transition:all .4s ease}
+.counter-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .4s ease}
+.counter-card:hover::before{opacity:1}
+.counter-number{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:800;color:var(--accent);line-height:1}
+.counter-label{font-size:12px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:1.5px;margin-top:8px;font-weight:500}
+
+/* ═══════════════ SKILLS ═══════════════ */
+.skills{display:flex;flex-direction:column;justify-content:center;padding:100px 48px 80px}
+.skills .section-number{bottom:-40px;left:-30px}
+.skills-header{text-align:center;margin-bottom:50px;position:relative;z-index:1}
+.skills-header .about-label{margin-bottom:16px}
+.skills-header h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,3.8vw,46px);font-weight:700;letter-spacing:-1.5px}
+.skills-header h2 span{color:var(--accent)}
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;z-index:1}
+.skill-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:20px;padding:28px 24px;position:relative;overflow:hidden;transition:all .4s cubic-bezier(.16,1,.3,1);cursor:default;display:flex;flex-direction:column;gap:14px}
+.skill-card::before{content:'';position:absolute;inset:0;border-radius:20px;padding:1.5px;background:conic-gradient(from 0deg,var(--accent),transparent 40%,transparent 60%,var(--accent));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s ease}
+.skill-card:hover::before{opacity:1}
+.skill-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px var(--accent-glow)}
+.skill-card.span-2{grid-column:span 2}
+.skill-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--accent-dim);color:var(--accent);transition:all .3s ease}
+.skill-card:hover .skill-icon{transform:scale(1.1) rotate(-5deg);box-shadow:0 0 20px var(--accent-glow)}
+.skill-name{font-size:16px;font-weight:700;letter-spacing:-.3px}
+.skill-desc{font-size:13px;color:var(--text-tertiary);line-height:1.6}
+.skill-card:nth-child(odd){animation:floatCard 6s ease-in-out infinite}
+.skill-card:nth-child(even){animation:floatCard 6s ease-in-out 3s infinite}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.skill-card:hover{animation:none}
+
+/* ═══════════════ PROJECTS (RESTRUCTURED) ═══════════════ */
+.projects{display:flex;flex-direction:column;justify-content:center;padding:100px 48px 80px}
+.projects .section-number{top:50%;right:-40px;transform:translateY(-50%) rotate(90deg);font-size:clamp(80px,12vw,180px)}
+.projects-header{margin-bottom:50px;position:relative;z-index:1}
+.projects-header .about-label{margin-bottom:16px}
+.projects-header h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,3.8vw,46px);font-weight:700;letter-spacing:-1.5px}
+.projects-header h2 span{color:var(--accent)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative;z-index:1}
+.project-card{border-radius:20px;overflow:hidden;background:var(--bg-card);border:1px solid var(--border-color);transition:all .4s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column}
+.project-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:rgba(198,249,31,.15)}
+.project-img-wrap{aspect-ratio:16/10;overflow:hidden;position:relative;flex-shrink:0;background:linear-gradient(135deg,var(--bg-tertiary),var(--bg-card));display:flex;align-items:center;justify-content:center}
+.project-img-wrap.img-fallback::before{content:'\f03e';font-family:'Font Awesome 6 Free';font-weight:900;font-size:32px;color:var(--text-tertiary);opacity:.4}
+.project-image{width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.project-card:hover .project-image{transform:scale(1.04)}
+.project-hover-overlay{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;transition:opacity .35s ease;backdrop-filter:blur(2px)}
+.project-card:hover .project-hover-overlay{opacity:1}
+.project-tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.project-tag{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:6px;background:rgba(198,249,31,.2);color:#c6f91f}
+.project-view-btn{font-size:11px;font-weight:700;color:#c6f91f;letter-spacing:1.5px;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px}
+.project-view-btn i{transition:transform .3s ease;font-size:10px}
+.project-card:hover .project-view-btn i{transform:translateX(4px)}
+.project-body{padding:20px 22px 24px;flex-grow:1;display:flex;flex-direction:column}
+.project-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;margin-bottom:8px;color:var(--text-primary);letter-spacing:-.2px;line-height:1.3}
+.project-desc{font-size:13px;color:var(--text-tertiary);line-height:1.65;flex-grow:1}
+
+/* ═══════════════ CONTACT ═══════════════ */
+.contact{display:flex;align-items:center;padding:100px 48px}
+.contact .section-number{bottom:-30px;left:50%;transform:translateX(-50%);opacity:.5}
+.contact-content{display:grid;grid-template-columns:1fr 1fr;gap:80px;width:100%;position:relative;z-index:1}
+.contact-info h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,4.2vw,54px);font-weight:800;letter-spacing:-2px;line-height:1.05;margin-bottom:24px}
+.contact-info h2 span{color:var(--accent)}
+.contact-info p{font-size:15px;color:var(--text-secondary);line-height:1.8;margin-bottom:40px;max-width:400px}
+.contact-methods{display:flex;flex-direction:column;gap:20px}
+.contact-method{display:flex;align-items:center;gap:18px;padding:18px 22px;border-radius:16px;background:var(--bg-card);border:1px solid var(--border-color);transition:all .3s ease;cursor:pointer}
+.contact-method:hover{border-color:var(--accent);transform:translateX(6px);box-shadow:0 4px 20px var(--accent-glow)}
+.contact-method-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--accent-dim);color:var(--accent);flex-shrink:0}
+.contact-method-text span{display:block;font-size:11px;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:1.5px;font-weight:600;margin-bottom:2px}
+.contact-method-text strong{font-size:15px;font-weight:600}
+.contact-form{display:flex;flex-direction:column;gap:18px}
+.form-group{position:relative}
+.form-group input,.form-group textarea{width:100%;padding:18px 22px;border-radius:16px;border:1.5px solid var(--border-color);background:var(--bg-card);color:var(--text-primary);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:all .3s ease;resize:none}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--text-tertiary)}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-dim)}
+.form-group textarea{min-height:130px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.form-submit{align-self:flex-start}
+
+/* ═══════════════ FOOTER ═══════════════ */
+.footer{padding:28px 48px;border-top:1px solid var(--border-color);display:flex;align-items:center;justify-content:space-between}
+.footer-text{font-size:13px;color:var(--text-tertiary)}
+.footer-text span{color:var(--accent)}
+
+/* ═══════════════ SCROLL REVEAL ═══════════════ */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* ═══════════════ MOBILE NAV ═══════════════ */
+.mobile-nav{position:fixed;inset:0;z-index:999;background:var(--bg-primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.mobile-nav.open{opacity:1;pointer-events:all}
+.mobile-nav a{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;color:var(--text-primary);transition:color .3s ease}
+.mobile-nav a:hover{color:var(--accent)}
+.mobile-nav-close{position:absolute;top:24px;right:24px;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--text-primary);background:var(--bg-tertiary);border:1px solid var(--border-color)}
+
+/* ═══════════════ RESPONSIVE ═══════════════ */
+@media(max-width:1200px){
+  .projects-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+}
+@media(max-width:900px){
+  .projects-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+}
+@media(max-width:1024px){
+  .navbar{padding:0 28px}
+  .nav-links{gap:24px}
+  .home{padding:0 28px;padding-top:72px}
+  .home-left{width:46%;padding-right:28px}
+  .home-right{width:54%;padding:16px}
+  .slider-viewport{max-width:300px}
+  .about,.skills,.projects,.contact{padding-left:28px;padding-right:28px}
+  .about-content{grid-template-columns:1fr;gap:40px}
+  .skills-grid{grid-template-columns:repeat(3,1fr)}
+  .skill-card.span-2{grid-column:span 1}
+  .contact-content{grid-template-columns:1fr;gap:50px}
+}
+@media(max-width:768px){
+  .navbar{padding:0 16px}
+  .nav-right{gap:8px}
+  .nav-logo{font-size:17px}
+  .lang-switch{padding:2px}
+  .lang-btn{padding:5px 9px;font-size:10px}
+  .theme-toggle,.nav-mobile-btn{width:36px;height:36px;font-size:14px;border-radius:10px}
+  .nav-links{display:none}
+  .nav-mobile-btn{display:flex}
+  .home{flex-direction:column;padding:88px 20px 50px;gap:28px;min-height:auto}
+  .home-left{width:100%;padding-right:0}
+  .home-right{width:100%;padding:0}
+  .slider-viewport{max-width:260px}
+  .slider-container{aspect-ratio:3/4}
+  .slider-container.floating{animation:none}
+  .about,.skills,.projects,.contact{padding:80px 20px 60px}
+  .about-counters{grid-template-columns:repeat(3,1fr);gap:12px}
+  .counter-number{font-size:28px}
+  .counter-label{font-size:10px}
+  .skills-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .skill-card{padding:20px 18px}
+  .project-body{padding:16px 18px 20px}
+  .project-title{font-size:14px}
+  .project-desc{font-size:12px}
+  .form-row{grid-template-columns:1fr}
+  .footer{padding:24px 20px;flex-direction:column;gap:8px;text-align:center}
+  .section-number{display:none}
+  .slider-arrow{width:42px;height:42px;border-radius:12px}
+}
+@media(max-width:520px){
+  .home-name{font-size:34px}
+  .home-buttons{flex-direction:column}
+  .btn{width:100%;justify-content:center}
+  .about-counters{gap:8px}
+  .counter-card{padding:16px 8px}
+  .counter-number{font-size:24px}
+  .slider-dots{gap:6px}
+  .slider-dot{width:6px;height:6px}
+  .slider-dot.active{width:22px}
+}
+@media(max-width:360px){
+  .navbar{padding:0 12px}
+  .nav-right{gap:6px}
+  .nav-logo{font-size:15px}
+  .lang-btn{padding:4px 7px;font-size:9px}
+  .theme-toggle,.nav-mobile-btn{width:32px;height:32px;font-size:13px}
+  .home{padding-left:16px;padding-right:16px}
+  .about,.skills,.projects,.contact{padding-left:16px;padding-right:16px}
+  .home-name{font-size:30px}
+  .counter-card{padding:12px 6px}
+}
+
+@media(min-width:1600px){
+  .home,.about,.skills,.projects,.contact,.footer{max-width:1600px;margin-left:auto;margin-right:auto}
+}
+
+/* ═══════════════ REDUCED MOTION ═══════════════ */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important}
+  .slide{transition-duration:.25s!important}
+  .slider-progress-fill{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<a href="#home" class="skip-link">Asosiy kontentga o'tish</a>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Asosiy navigatsiya">
+  <a href="#home" class="nav-logo">Lazizkhan<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#home" class="nav-link active" data-section="home" data-i18n="navHome">Home</a></li>
+    <li><a href="#about" class="nav-link" data-section="about" data-i18n="navAbout">About</a></li>
+    <li><a href="#skills" class="nav-link" data-section="skills" data-i18n="navSkills">Skills</a></li>
+    <li><a href="#projects" class="nav-link" data-section="projects" data-i18n="navProjects">Projects</a></li>
+    <li><a href="#contact" class="nav-link" data-section="contact" data-i18n="navContact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Til tanlash / Language">
+      <button type="button" class="lang-btn" data-lang="uz" aria-pressed="true">UZ</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Mavzuni o'zgartirish" data-i18n-aria="themeToggle"><i class="fas fa-moon"></i></button>
+    <button class="nav-mobile-btn" id="mobileMenuBtn" aria-label="Menyu" data-i18n-aria="menuBtn"><i class="fas fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- Mobile Nav Overlay -->
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-label="Mobil menyu">
+  <button class="mobile-nav-close" id="mobileNavClose" aria-label="Yopish" data-i18n-aria="closeMenu"><i class="fas fa-times"></i></button>
+  <a href="#home" class="mobile-nav-link" data-i18n="navHome">Home</a>
+  <a href="#about" class="mobile-nav-link" data-i18n="navAbout">About</a>
+  <a href="#skills" class="mobile-nav-link" data-i18n="navSkills">Skills</a>
+  <a href="#projects" class="mobile-nav-link" data-i18n="navProjects">Projects</a>
+  <a href="#contact" class="mobile-nav-link" data-i18n="navContact">Contact</a>
+  <div class="lang-switch">
+    <button type="button" class="lang-btn" data-lang="uz" aria-pressed="true">UZ</button>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<section id="home" class="section home">
+  <div class="home-left">
+    <div class="home-greeting reveal" data-i18n="heroGreeting">Salom, men</div>
+    <h1 class="home-name reveal reveal-delay-1">Laziz<br><span class="accent">Mahmudov</span></h1>
+    <p class="home-role reveal reveal-delay-2" data-i18n="heroRole">Frontend Dasturchisiman</p>
+    <p class="home-bio reveal reveal-delay-3" data-i18n="heroBio">Zamonaviy web texnologiyalar yordamida chiroyli, funksional va foydalanuvchilarga qulay veb-ilovalar yarataman. Har bir piksel muhim.</p>
+    <div class="home-buttons reveal reveal-delay-3">
+      <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> <span data-i18n="btnContact">Bog'lanish</span></a>
+      <a href="assets/Laziz_Mahmudov_CV.pdf" class="btn btn-outline" id="cvDownloadBtn" download="Laziz_Mahmudov_CV.pdf"><i class="fas fa-download"></i> <span data-i18n="btnCV">CV yuklab olish</span></a>
+    </div>
+    <div class="home-socials reveal reveal-delay-4">
+      <a href="https://github.com/Lazizkhandev" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+      <a href="https://t.me/lazizztwo" class="social-link" aria-label="Telegram" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram-plane"></i></a>
+      <a href="#" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://instagram.com/lazizz.two" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+  <div class="home-right reveal reveal-delay-2">
+    <div class="slider-viewport" id="heroSlider">
+      <div class="slider-container floating" id="sliderContainer">
+        <div class="slide slide-active" data-index="0"><img src="photo_2026-07-26_22-38-19.jpg" alt="Qizil devor fonida ko'zoynak taqib turgan portret" draggable="false" fetchpriority="high"></div>
+      <div class="slide" data-index="1"><img src="hero-3.jpg" alt="Zalda chaqaloq bilan oynadan olingan surat" draggable="false" loading="lazy" decoding="async"></div>
+        <div class="slide" data-index="2"><img src="hero-4.jpg" alt="Quyosh botishida yo'lda turgan portret" draggable="false" loading="lazy" decoding="async"></div>
+        <div class="slide" data-index="3"><img src="hero-5.jpg" alt="Sohilda quyosh botishi fonida portret" draggable="false" loading="lazy" decoding="async"></div>
+        <div class="slide" data-index="4"><img src="hero-6.jpg" alt="Noutbuk bilan uy ofisida ishlayotgan holat" draggable="false" loading="lazy" decoding="async"></div>
+        <div class="slide" data-index="5"><img src="hero-7.jpg" alt="Oq mashina va sher bolasi bilan hovlida" draggable="false" loading="lazy" decoding="async"></div>
+        <div class="slide" data-index="6"><img src="hero-8.jpg" alt="Parijda Eyfel minorasi fonida" draggable="false" loading="lazy" decoding="async"></div>
+        <div class="slide" data-index="7"><img src="hero-9.jpg" alt="Tog'da sayohat qilayotgan holat" draggable="false" loading="lazy" decoding="async"></div>
+        <div class="slide" data-index="8"><img src="hero-10.jpg" alt="Qorli tog'da chang'i kiyimida" draggable="false" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="slider-controls-wrap">
+        <div class="slider-arrows">
+          <button class="slider-arrow slider-prev" aria-label="Oldingi" data-i18n-aria="sliderPrev"><i class="fas fa-arrow-left"></i></button>
+          <button class="slider-arrow slider-next" aria-label="Keyingi" data-i18n-aria="sliderNext"><i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="slider-progress"><div class="slider-progress-fill" id="progressFill"></div></div>
+        <div class="slide-indicator"><span class="current-num">01</span> / 09</div>
+      </div>
+      <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Slaydlar" data-i18n-aria="sliderDots">
+        <button type="button" class="slider-dot active" data-index="0" role="tab" aria-selected="true" aria-label="1-rasm"></button>
+        <button type="button" class="slider-dot" data-index="1" role="tab" aria-selected="false" aria-label="2-rasm"></button>
+        <button type="button" class="slider-dot" data-index="2" role="tab" aria-selected="false" aria-label="3-rasm"></button>
+        <button type="button" class="slider-dot" data-index="3" role="tab" aria-selected="false" aria-label="4-rasm"></button>
+        <button type="button" class="slider-dot" data-index="4" role="tab" aria-selected="false" aria-label="5-rasm"></button>
+        <button type="button" class="slider-dot" data-index="5" role="tab" aria-selected="false" aria-label="6-rasm"></button>
+        <button type="button" class="slider-dot" data-index="6" role="tab" aria-selected="false" aria-label="7-rasm"></button>
+        <button type="button" class="slider-dot" data-index="7" role="tab" aria-selected="false" aria-label="8-rasm"></button>
+        <button type="button" class="slider-dot" data-index="8" role="tab" aria-selected="false" aria-label="9-rasm"></button>
+      </div>
+      <p class="ai-image-note"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span data-i18n="aiImageNote">AI yordamida yaratilgan rasm</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about" class="section about">
+  <div class="section-number" aria-hidden="true">02</div>
+  <div class="about-content">
+    <div class="about-left">
+      <div class="about-label reveal" data-i18n="aboutLabel">Men haqimda</div>
+      <h2 class="about-headline reveal reveal-delay-1" data-i18n-html="aboutHeadline">Kod yozish — bu <span class="highlight">san'at</span>, men esa har kuni yangi <span class="highlight">shahar</span> yarataman</h2>
+      <div class="about-text reveal reveal-delay-2">
+        <p data-i18n="aboutP1">Kokandda tug'ilganman va o'sganman. Dasturlash dunyosi bilan 2023-yilda tanishdim va shu kunga qadar bu yo'lda to'xtovsiz harakat qilmoqdaman. Frontend rivojlantirish meni hayajonga soladi — chunki bu joyda kod va dizayn uchrashadi.</p>
+        <p data-i18n="aboutP2">Har bir loyihada foydalanuvchi tajribasiga eng katta e'tiborni qarataman. Toza kod, tezkor ishlash va zamonaviy dizayn — mening ish tamoyillarim.</p>
+      </div>
+      <div class="about-timeline reveal reveal-delay-3">
+        <div class="timeline-item">
+          <span class="timeline-year">2019–2023</span>
+          <div class="timeline-info">
+            <h4 data-i18n="edu1Title">Andijon Texnika Universiteti</h4>
+            <p data-i18n="edu1Desc">Kompyuter injiniringi bakalavriati</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2022–2023</span>
+          <div class="timeline-info">
+            <h4 data-i18n="edu2Title">Freelance Frontend Dasturchi</h4>
+            <p data-i18n="edu2Desc">Mustaqil loyihalar va remote ishlar</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-year">2023–hozir</span>
+          <div class="timeline-info">
+            <h4 data-i18n="edu3Title">Middle Frontend Dasturchi</h4>
+            <p data-i18n="edu3Desc">O'quv markazda teacher</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-image-wrapper reveal reveal-delay-2">
+        <img class="about-image" src="hero-6.jpg" alt="Ish jarayoni" loading="lazy" decoding="async">
+        <div class="about-image-accent"></div>
+      </div>
+    </div>
+  </div>
+  <div class="about-counters">
+    <div class="counter-card reveal">
+      <div class="counter-number" data-target="4">0</div>
+      <div class="counter-label" data-i18n="counter1">Yillik tajriba</div>
+    </div>
+    <div class="counter-card reveal reveal-delay-1">
+      <div class="counter-number" data-target="35">0</div>
+      <div class="counter-label" data-i18n="counter2">Tugallangan loyiha</div>
+    </div>
+    <div class="counter-card reveal reveal-delay-2">
+      <div class="counter-number" data-target="80">0</div>
+      <div class="counter-label" data-i18n="counter3">O'quvchilar</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<section id="skills" class="section skills">
+  <div class="section-number" aria-hidden="true">03</div>
+  <div class="skills-header">
+    <div class="about-label reveal" data-i18n="skillsLabel">Texnik ko'nikmalar</div>
+    <h2 class="reveal reveal-delay-1" data-i18n-html="skillsHeadline">Men <span>qurol arsenalim</span></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card span-2 reveal">
+      <div class="skill-icon"><i class="fab fa-html5"></i></div>
+      <div class="skill-name">HTML5</div>
+      <div class="skill-desc" data-i18n="skillHtmlDesc">Semantik belgilash, SEO-optimallashtirilgan tuzilma, accessibility standartlari va zamonaviy Web API'lardan foydalanish.</div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+      <div class="skill-name">CSS3</div>
+      <div class="skill-desc" data-i18n="skillCssDesc">Grid, Flexbox, animatsiyalar, custom properties.</div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-icon"><i class="fab fa-sass"></i></div>
+      <div class="skill-name">SCSS</div>
+      <div class="skill-desc" data-i18n="skillScssDesc">Modullar, mixinlar, nesting.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon"><i class="fab fa-bootstrap"></i></div>
+      <div class="skill-name">Bootstrap</div>
+      <div class="skill-desc" data-i18n="skillBootstrapDesc">Tezkor prototiplash va responsive dizayn.</div>
+    </div>
+    <div class="skill-card span-2 reveal reveal-delay-1">
+      <div class="skill-icon"><i class="fas fa-wind"></i></div>
+      <div class="skill-name">Tailwind CSS</div>
+      <div class="skill-desc" data-i18n="skillTailwindDesc">Utility-first yondashuv bilan tez va konsistent interfeyslar yaratish. Custom konfiguratsiya va component patternlar.</div>
+    </div>
+    <div class="skill-card span-2 reveal reveal-delay-2">
+      <div class="skill-icon"><i class="fab fa-js-square"></i></div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-desc" data-i18n="skillJsDesc">ES6+, DOM manipulatsiya, asinxron dasturlash, modullar, closure, prototype chain va zamonaviy JS xususiyatlari.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon"><i class="fab fa-react"></i></div>
+      <div class="skill-name">React</div>
+      <div class="skill-desc" data-i18n="skillReactDesc">Hooks, context, component arxitekturasi.</div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+      <div class="skill-name">Git</div>
+      <div class="skill-desc" data-i18n="skillGitDesc">Branching strategiyalari va versiya boshqaruvi.</div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-icon"><i class="fab fa-github"></i></div>
+      <div class="skill-name">GitHub</div>
+      <div class="skill-desc" data-i18n="skillGithubDesc">Collaboration, CI/CD, code review jarayonlari.</div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon"><i class="fab fa-figma"></i></div>
+      <div class="skill-name">Figma</div>
+      <div class="skill-desc" data-i18n="skillFigmaDesc">UI/UX dizayn, prototiplash, design system.</div>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <div class="skill-icon"><i class="fas fa-mobile-alt"></i></div>
+      <div class="skill-name" data-i18n="skillResponsiveName">Responsive Design</div>
+      <div class="skill-desc" data-i18n="skillResponsiveDesc">Mobile-first yondashuv, barcha qurilmalar.</div>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <div class="skill-icon"><i class="fas fa-plug"></i></div>
+      <div class="skill-name">REST API</div>
+      <div class="skill-desc" data-i18n="skillRestDesc">Fetch, Axios, data integration.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PROJECTS ═══════════════ -->
+<section id="projects" class="section projects">
+  <div class="section-number" aria-hidden="true">04</div>
+  <div class="projects-header">
+    <div class="about-label reveal" data-i18n="projectsLabel">Tanlangan ishlar</div>
+    <h2 class="reveal reveal-delay-1" data-i18n-html="projectsHeadline">Mening <span>loyihalarim</span></h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-img-wrap">
+        <img class="project-image" src="https://z-cdn-media.chatglm.cn/files/13e81d91-6478-4b9c-b585-172b5b7e2b41.png?auth_key=1884719354-20f577964d124a9a90a695b605d656a3-0-b7af23e79702077acc2d43efeefe4d92" alt="Doko" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('img-fallback');this.remove()">
+        <div class="project-hover-overlay">
+          <div class="project-tags"><span class="project-tag">React</span><span class="project-tag">Tailwind</span><span class="project-tag">REST API</span></div>
+          <span class="project-view-btn"><span data-i18n="viewProject">Ko'rish</span> <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title" data-i18n="project1Title">Doko — Qo'l mehnati do'koni</h3>
+        <p class="project-desc" data-i18n="project1Desc">O'zbekiston hunarmandlari uchun e-commerce platforma. To'liq korzina tizimi, filtrlash va to'lov integratsiyasi.</p>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-img-wrap">
+        <img class="project-image" src="https://z-cdn-media.chatglm.cn/files/1c189c81-ae5d-4b96-8ee6-e40e9731f246.jpg?auth_key=1884719354-df2391bf2e3241548f2f25268031b8e6-0-93640f52ec0b80edb7315315a2d8297d" alt="TravelUz" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('img-fallback');this.remove()">
+        <div class="project-hover-overlay">
+          <div class="project-tags"><span class="project-tag">JavaScript</span><span class="project-tag">SCSS</span><span class="project-tag">Figma</span></div>
+          <span class="project-view-btn"><span data-i18n="viewProject">Ko'rish</span> <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title" data-i18n="project2Title">TravelUz — Sayohat platformasi</h3>
+        <p class="project-desc" data-i18n="project2Desc">O'zbekiston turistik joylarini taqdim etuvchi interaktiv platforma.</p>
+      </div>
+    </div>
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-img-wrap">
+        <img class="project-image" src="https://z-cdn-media.chatglm.cn/files/e4fd0c03-a9cb-4b92-a142-4998f292c786.png?auth_key=1884719354-efd0e87f132b42b1ab2ace928a1e23ff-0-f949671eb8e7db29dca782bc1085debc" alt="FinTrack" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('img-fallback');this.remove()">
+        <div class="project-hover-overlay">
+          <div class="project-tags"><span class="project-tag">React</span><span class="project-tag">Chart.js</span><span class="project-tag">Bootstrap</span></div>
+          <span class="project-view-btn"><span data-i18n="viewProject">Ko'rish</span> <i class="fas fa-arrow-right"></i></span>
+        </div>
+      </div>
+      <div class="project-body">
+        <h3 class="project-title" data-i18n="project3Title">FinTrack — Moliyaviy boshqaruv</h3>
+        <p class="project-desc" data-i18n="project3Desc">Shaxsiy xarajatlarni kuzatish va tahlil qilish uchun dashboard ilova.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact" class="section contact">
+  <div class="section-number" aria-hidden="true">05</div>
+  <div class="contact-content">
+    <div class="contact-info">
+      <div class="about-label reveal" data-i18n="contactLabel">Aloqa</div>
+      <h2 class="reveal reveal-delay-1" data-i18n-html="contactHeadline">Loyihangizni <span>birga</span> yaratalik</h2>
+      <p class="reveal reveal-delay-2" data-i18n="contactBody">Yangi loyihangiz bormi yoki hammkorlik qilmoqchimisiz? Men bilan bog'laning — birinchi qadamni birga qo'yamiz.</p>
+      <div class="contact-methods">
+        <a href="https://instagram.com/lazizz.two" class="contact-method reveal reveal-delay-1" target="_blank" rel="noopener noreferrer">
+          <div class="contact-method-icon"><i class="fab fa-instagram"></i></div>
+          <div class="contact-method-text"><span data-i18n="methodInstagram">Instagram</span><strong>@lazizz.two</strong></div>
+        </a>
+        <a href="https://github.com/Lazizkhandev" class="contact-method reveal reveal-delay-2" target="_blank" rel="noopener noreferrer">
+          <div class="contact-method-icon"><i class="fab fa-github"></i></div>
+          <div class="contact-method-text"><span data-i18n="methodGithub">GitHub</span><strong>github.com/Lazizkhandev</strong></div>
+        </a>
+        <a href="https://t.me/lazizztwo" class="contact-method reveal reveal-delay-3" target="_blank" rel="noopener noreferrer">
+          <div class="contact-method-icon"><i class="fab fa-telegram-plane"></i></div>
+          <div class="contact-method-text"><span data-i18n="methodTelegram">Telegram</span><strong>@lazizztwo</strong></div>
+        </a>
+        <a href="mailto:manikiakkount@email.com" class="contact-method reveal reveal-delay-4">
+          <div class="contact-method-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-method-text"><span data-i18n="methodEmail">Email</span><strong>manikiakkount@email.com</strong></div>
+        </a>
+        <a href="tel:+998946861050" class="contact-method reveal reveal-delay-4">
+          <div class="contact-method-icon"><i class="fas fa-phone"></i></div>
+          <div class="contact-method-text"><span data-i18n="methodPhone">Phone</span><strong>+998 94 686 10 50</strong></div>
+        </a>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row reveal">
+        <div class="form-group"><input type="text" id="contactName" name="name" placeholder="Ismingiz" required aria-label="Ismingiz" autocomplete="name" data-i18n-placeholder="formName" data-i18n-aria="formName"></div>
+        <div class="form-group"><input type="email" id="contactEmail" name="email" placeholder="Email manzilingiz" required aria-label="Email manzilingiz" autocomplete="email" data-i18n-placeholder="formEmail" data-i18n-aria="formEmail"></div>
+      </div>
+      <div class="form-group reveal reveal-delay-1"><input type="text" id="contactSubject" name="subject" placeholder="Mavzu" aria-label="Mavzu" data-i18n-placeholder="formSubject" data-i18n-aria="formSubject"></div>
+      <div class="form-group reveal reveal-delay-2"><textarea id="contactMessage" name="message" placeholder="Xabaringizni yozing..." aria-label="Xabaringiz" data-i18n-placeholder="formMessage" data-i18n-aria="formMessage"></textarea></div>
+      <p class="form-error" id="formError" role="alert" aria-live="polite" style="display:none;color:#ff6b6b;font-size:13px;margin-top:-6px" data-i18n="formValidation">Iltimos, ism va xabar maydonlarini to'ldiring.</p>
+      <div class="form-submit reveal reveal-delay-3">
+        <button type="submit" class="btn btn-primary" id="submitBtn"><i class="fab fa-telegram-plane"></i> <span data-i18n="btnSend">Telegram orqali yuborish</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <p class="footer-text">&copy; <span id="footerYear">2025</span> <span>laziz.</span> <span data-i18n="footerRights">Barcha huquqlar himoyalangan.</span></p>
+  <p class="footer-text"><span data-i18n="footerMade">Uzbekistondan</span> <span>&#9829;</span> <span data-i18n="footerWith">bilan yaratildi</span></p>
+</footer>
+
+<script>
+/* ═══════════════ SAFE STORAGE HELPER ═══════════════ */
+/* localStorage can throw (private browsing, disabled storage, some in-app
+   browsers) — this used to be a repeated try/catch in 4 separate places
+   (theme init, theme toggle, language init, language toggle). Centralizing
+   it here removes that duplication and keeps every call site one-line. */
+function safeStorageGet(key){
+  try{return localStorage.getItem(key)}catch(err){return null}
+}
+function safeStorageSet(key,value){
+  try{localStorage.setItem(key,value);return true}catch(err){return false}
+}
+
+/* ═══════════════ THEME ═══════════════ */
+(function(){
+  try{
+    var saved=safeStorageGet('portfolio-theme');
+    var prefersDark=window.matchMedia('(prefers-color-scheme:dark)').matches;
+    var theme=saved||(prefersDark?'dark':'light');
+    document.documentElement.setAttribute('data-theme',theme);
+    var icon=document.querySelector('#themeToggle i');
+    var toggleBtn=document.getElementById('themeToggle');
+    if(icon) icon.className=theme==='dark'?'fas fa-moon':'fas fa-sun';
+    if(toggleBtn) toggleBtn.setAttribute('aria-pressed',theme==='dark'?'true':'false');
+  }catch(err){console.warn('Theme init failed:',err)}
+})();
+
+var themeToggleBtn=document.getElementById('themeToggle');
+if(themeToggleBtn){
+  themeToggleBtn.addEventListener('click',function(){
+    var cur=document.documentElement.getAttribute('data-theme');
+    var nxt=cur==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',nxt);
+    safeStorageSet('portfolio-theme',nxt);
+    var icon=this.querySelector('i');
+    if(icon) icon.className=nxt==='dark'?'fas fa-moon':'fas fa-sun';
+    this.setAttribute('aria-pressed',nxt==='dark'?'true':'false');
+  });
+}
+
+/* ═══════════════ LANGUAGE (UZ / EN) ═══════════════ */
+(function(){
+  var translations={
+    uz:{
+      navHome:"Home",navAbout:"About",navSkills:"Skills",navProjects:"Projects",navContact:"Contact",
+      themeToggle:"Mavzuni o'zgartirish",menuBtn:"Menyu",closeMenu:"Yopish",
+      sliderPrev:"Oldingi",sliderNext:"Keyingi",sliderDots:"Slaydlar",
+      heroGreeting:"Salom, men",heroRole:"Frontend Dasturchisiman",
+      heroBio:"Zamonaviy web texnologiyalar yordamida chiroyli, funksional va foydalanuvchilarga qulay veb-ilovalar yarataman. Har bir piksel muhim.",
+      btnContact:"Bog'lanish",btnCV:"CV yuklab olish",aiImageNote:"AI yordamida yaratilgan rasm",
+      aboutLabel:"Men haqimda",
+      aboutHeadline:"Kod yozish — bu <span class=\"highlight\">san'at</span>, men esa har kuni yangi <span class=\"highlight\">shahar</span> yarataman",
+      aboutP1:"Kokandda tug'ilganman va o'sganman. Dasturlash dunyosi bilan 2023-yilda tanishdim va shu kunga qadar bu yo'lda to'xtovsiz harakat qilmoqdaman. Frontend rivojlantirish meni hayajonga soladi — chunki bu joyda kod va dizayn uchrashadi.",
+      aboutP2:"Har bir loyihada foydalanuvchi tajribasiga eng katta e'tiborni qarataman. Toza kod, tezkor ishlash va zamonaviy dizayn — mening ish tamoyillarim.",
+      edu1Title:"Andijon Texnika Universiteti",edu1Desc:"Kompyuter injiniringi bakalavriati",
+      edu2Title:"Freelance Frontend Dasturchi",edu2Desc:"Mustaqil loyihalar va remote ishlar",
+      edu3Title:"Middle Frontend Dasturchi",edu3Desc:"O'quv markazda teacher",
+      counter1:"Yillik tajriba",counter2:"Tugallangan loyiha",counter3:"O'quvchilar",
+      skillsLabel:"Texnik ko'nikmalar",skillsHeadline:"Men <span>qurol arsenalim</span>",
+      skillHtmlDesc:"Semantik belgilash, SEO-optimallashtirilgan tuzilma, accessibility standartlari va zamonaviy Web API'lardan foydalanish.",
+      skillCssDesc:"Grid, Flexbox, animatsiyalar, custom properties.",
+      skillScssDesc:"Modullar, mixinlar, nesting.",
+      skillBootstrapDesc:"Tezkor prototiplash va responsive dizayn.",
+      skillTailwindDesc:"Utility-first yondashuv bilan tez va konsistent interfeyslar yaratish. Custom konfiguratsiya va component patternlar.",
+      skillJsDesc:"ES6+, DOM manipulatsiya, asinxron dasturlash, modullar, closure, prototype chain va zamonaviy JS xususiyatlari.",
+      skillReactDesc:"Hooks, context, component arxitekturasi.",
+      skillGitDesc:"Branching strategiyalari va versiya boshqaruvi.",
+      skillGithubDesc:"Collaboration, CI/CD, code review jarayonlari.",
+      skillFigmaDesc:"UI/UX dizayn, prototiplash, design system.",
+      skillResponsiveName:"Responsive Design",skillResponsiveDesc:"Mobile-first yondashuv, barcha qurilmalar.",
+      skillRestDesc:"Fetch, Axios, data integration.",
+      projectsLabel:"Tanlangan ishlar",projectsHeadline:"Mening <span>loyihalarim</span>",
+      viewProject:"Ko'rish",
+      project1Title:"Doko — Qo'l mehnati do'koni",project1Desc:"O'zbekiston hunarmandlari uchun e-commerce platforma. To'liq korzina tizimi, filtrlash va to'lov integratsiyasi.",
+      project2Title:"TravelUz — Sayohat platformasi",project2Desc:"O'zbekiston turistik joylarini taqdim etuvchi interaktiv platforma.",
+      project3Title:"FinTrack — Moliyaviy boshqaruv",project3Desc:"Shaxsiy xarajatlarni kuzatish va tahlil qilish uchun dashboard ilova.",
+      contactLabel:"Aloqa",contactHeadline:"Loyihangizni <span>birga</span> yaratalik",
+      contactBody:"Yangi loyihangiz bormi yoki hammkorlik qilmoqchimisiz? Men bilan bog'laning — birinchi qadamni birga qo'yamiz.",
+      methodInstagram:"Instagram",methodGithub:"GitHub",methodTelegram:"Telegram",methodEmail:"Email",methodPhone:"Phone",
+      formName:"Ismingiz",formEmail:"Email manzilingiz",formSubject:"Mavzu",formMessage:"Xabaringizni yozing...",
+      formValidation:"Iltimos, ism va xabar maydonlarini to'ldiring.",
+      btnSend:"Telegram orqali yuborish",
+      footerRights:"Barcha huquqlar himoyalangan.",footerMade:"Uzbekistondan",footerWith:"bilan yaratildi"
+    },
+    en:{
+      navHome:"Home",navAbout:"About",navSkills:"Skills",navProjects:"Projects",navContact:"Contact",
+      themeToggle:"Toggle theme",menuBtn:"Menu",closeMenu:"Close",
+      sliderPrev:"Previous",sliderNext:"Next",sliderDots:"Slides",
+      heroGreeting:"Hello, I'm",heroRole:"Frontend Developer",
+      heroBio:"I build beautiful, functional and user-friendly web apps with modern web technologies. Every pixel matters.",
+      btnContact:"Get in touch",btnCV:"Download CV",aiImageNote:"AI-generated image",
+      aboutLabel:"About me",
+      aboutHeadline:"Writing code is an <span class=\"highlight\">art</span>, and every day I build a new <span class=\"highlight\">city</span>",
+      aboutP1:"I was born and raised in Kokand. I discovered programming in 2023 and have been moving forward on this path non-stop ever since. Frontend development excites me because it's where code and design meet.",
+      aboutP2:"In every project I focus most on the user experience. Clean code, fast performance and modern design — these are my working principles.",
+      edu1Title:"Andijan Technical University",edu1Desc:"Bachelor's in Computer Engineering",
+      edu2Title:"Freelance Frontend Developer",edu2Desc:"Independent projects and remote work",
+      edu3Title:"Middle Frontend Developer",edu3Desc:"Teacher at a learning center",
+      counter1:"Years of experience",counter2:"Projects completed",counter3:"Students",
+      skillsLabel:"Technical skills",skillsHeadline:"My <span>toolkit</span>",
+      skillHtmlDesc:"Semantic markup, SEO-optimized structure, accessibility standards and modern Web APIs.",
+      skillCssDesc:"Grid, Flexbox, animations, custom properties.",
+      skillScssDesc:"Modules, mixins, nesting.",
+      skillBootstrapDesc:"Rapid prototyping and responsive design.",
+      skillTailwindDesc:"Fast, consistent interfaces with a utility-first approach. Custom configuration and component patterns.",
+      skillJsDesc:"ES6+, DOM manipulation, async programming, modules, closures, prototype chain and modern JS features.",
+      skillReactDesc:"Hooks, context, component architecture.",
+      skillGitDesc:"Branching strategies and version control.",
+      skillGithubDesc:"Collaboration, CI/CD, code review workflows.",
+      skillFigmaDesc:"UI/UX design, prototyping, design systems.",
+      skillResponsiveName:"Responsive Design",skillResponsiveDesc:"Mobile-first approach, every device.",
+      skillRestDesc:"Fetch, Axios, data integration.",
+      projectsLabel:"Selected work",projectsHeadline:"My <span>projects</span>",
+      viewProject:"View",
+      project1Title:"Doko — Handmade goods store",project1Desc:"An e-commerce platform for Uzbek artisans. Full cart system, filtering and payment integration.",
+      project2Title:"TravelUz — Travel platform",project2Desc:"An interactive platform showcasing tourist destinations in Uzbekistan.",
+      project3Title:"FinTrack — Finance manager",project3Desc:"A dashboard app for tracking and analyzing personal expenses.",
+      contactLabel:"Contact",contactHeadline:"Let's build your project <span>together</span>",
+      contactBody:"Got a new project in mind or want to collaborate? Reach out — let's take the first step together.",
+      methodInstagram:"Instagram",methodGithub:"GitHub",methodTelegram:"Telegram",methodEmail:"Email",methodPhone:"Phone",
+      formName:"Your name",formEmail:"Your email",formSubject:"Subject",formMessage:"Write your message...",
+      formValidation:"Please fill in your name and message.",
+      btnSend:"Send via Telegram",
+      footerRights:"All rights reserved.",footerMade:"Made in Uzbekistan",footerWith:"with"
+    }
+  };
+
+  function applyLanguage(lang){
+    var dict=translations[lang]||translations.uz;
+    document.documentElement.setAttribute('lang',lang);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key=el.getAttribute('data-i18n');
+      if(dict[key]!==undefined) el.textContent=dict[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var key=el.getAttribute('data-i18n-html');
+      if(dict[key]!==undefined) el.innerHTML=dict[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+      var key=el.getAttribute('data-i18n-placeholder');
+      if(dict[key]!==undefined) el.setAttribute('placeholder',dict[key]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      var key=el.getAttribute('data-i18n-aria');
+      if(dict[key]!==undefined) el.setAttribute('aria-label',dict[key]);
+    });
+    document.querySelectorAll('.lang-btn').forEach(function(btn){
+      var isActive=btn.getAttribute('data-lang')===lang;
+      btn.classList.toggle('active',isActive);
+      btn.setAttribute('aria-pressed',isActive?'true':'false');
+    });
+  }
+
+  var savedLang=safeStorageGet('portfolio-lang');
+  var initialLang=savedLang==='en'?'en':'uz';
+  applyLanguage(initialLang);
+
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var lang=this.getAttribute('data-lang');
+      applyLanguage(lang);
+      safeStorageSet('portfolio-lang',lang);
+    });
+  });
+})();
+
+/* ═══════════════ NAVBAR SCROLL EFFECT ═══════════════ */
+var navbar=document.getElementById('navbar');
+window.addEventListener('scroll',function(){
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+},{passive:true});
+
+/* ═══════════════ ACTIVE NAV — SCROLL POSITION BASED ═══════════════ */
+var sections=document.querySelectorAll('.section');
+var navLinks=document.querySelectorAll('.nav-link');
+function updateActiveNav(){
+  var scrollY=window.scrollY;
+  var vh=window.innerHeight;
+  var trigger=scrollY+vh*0.3;
+  var activeId='home';
+  for(var i=0;i<sections.length;i++){
+    if(sections[i].offsetTop<=trigger){
+      activeId=sections[i].id;
+    }
+  }
+  for(var j=0;j<navLinks.length;j++){
+    navLinks[j].classList.toggle('active',navLinks[j].getAttribute('data-section')===activeId);
+  }
+}
+window.addEventListener('scroll',updateActiveNav,{passive:true});
+updateActiveNav();
+
+/* ═══════════════ MOBILE MENU ═══════════════ */
+(function(){
+  var mobileNav=document.getElementById('mobileNav');
+  var menuBtn=document.getElementById('mobileMenuBtn');
+  var closeBtn=document.getElementById('mobileNavClose');
+  if(!mobileNav||!menuBtn||!closeBtn) return;
+
+  function getFocusable(){
+    return Array.from(mobileNav.querySelectorAll('a,button')).filter(function(el){
+      return el.offsetParent!==null;
+    });
+  }
+
+  function openMenu(){
+    mobileNav.classList.add('open');
+    mobileNav.setAttribute('aria-hidden','false');
+    menuBtn.setAttribute('aria-expanded','true');
+    document.documentElement.style.overflow='hidden';
+    closeBtn.focus();
+    document.addEventListener('keydown',onKeydown);
+  }
+
+  function closeMenu(returnFocus){
+    mobileNav.classList.remove('open');
+    mobileNav.setAttribute('aria-hidden','true');
+    menuBtn.setAttribute('aria-expanded','false');
+    document.documentElement.style.overflow='';
+    document.removeEventListener('keydown',onKeydown);
+    if(returnFocus) menuBtn.focus();
+  }
+
+  function onKeydown(e){
+    if(e.key==='Escape'){
+      closeMenu(true);
+      return;
+    }
+    if(e.key==='Tab'){
+      var focusable=getFocusable();
+      if(!focusable.length) return;
+      var first=focusable[0], last=focusable[focusable.length-1];
+      if(e.shiftKey&&document.activeElement===first){
+        e.preventDefault();
+        last.focus();
+      }else if(!e.shiftKey&&document.activeElement===last){
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  menuBtn.setAttribute('aria-expanded','false');
+  mobileNav.setAttribute('aria-hidden','true');
+  menuBtn.addEventListener('click',openMenu);
+  closeBtn.addEventListener('click',function(){closeMenu(true)});
+  document.querySelectorAll('.mobile-nav-link').forEach(function(l){
+    l.addEventListener('click',function(){closeMenu(false)});
+  });
+})();
+
+/* ═══════════════ 3D HERO SLIDER ═══════════════ */
+(function(){
+try{
+  var viewport=document.getElementById('heroSlider');
+  var container=document.getElementById('sliderContainer');
+  if(!viewport||!container) return;
+  var slides=Array.from(container.querySelectorAll('.slide'));
+  if(!slides.length) return;
+  var total=slides.length;
+  var current=0;
+  var locked=false;
+  var autoTimer=null;
+  var progressFill=document.getElementById('progressFill');
+  var indicator=viewport.querySelector('.current-num');
+  var dots=Array.from(document.querySelectorAll('.slider-dot'));
+  var isMobile=window.innerWidth<768;
+  var isTouch='ontouchstart' in window||navigator.maxTouchPoints>0;
+
+  /* Position presets */
+  function getPos(){
+    if(isMobile){
+      return {
+        active:{x:0,z:0,s:1,ry:0,o:1,zi:5},
+        other:{x:0,z:-200,s:0.85,ry:0,o:0,zi:0},
+        /* FIX: mobile preset previously had no 'hidden' entry, but update()'s
+           default branch always reads pos.hidden. With 9 slides only 5 are
+           ever assigned active/other, so every remaining slide hit
+           pos.hidden === undefined and applyStyle() crashed on undefined.x.
+           Same values as 'other' — fully invisible, no layout/animation change. */
+        hidden:{x:0,z:-200,s:0.85,ry:0,o:0,zi:0}
+      };
+    }
+    return {
+      active:{x:0,z:0,s:1,ry:0,o:1,zi:5},
+      adjL:{x:-32,z:-120,s:0.78,ry:9,o:0.45,zi:3},
+      adjR:{x:32,z:-120,s:0.78,ry:-9,o:0.45,zi:3},
+      farL:{x:-58,z:-240,s:0.55,ry:15,o:0.15,zi:1},
+      farR:{x:58,z:-240,s:0.55,ry:-15,o:0.15,zi:1},
+      hidden:{x:0,z:-300,s:0.4,ry:0,o:0,zi:0}
+    };
+  }
+
+  function applyStyle(slide,p){
+    /* Defensive fallback: if a position object is ever missing (bad index,
+       future edit that removes a key, etc.) render the slide fully hidden
+       instead of throwing "Cannot read properties of undefined (reading 'x')". */
+    if(!slide) return;
+    if(!p) p={x:0,z:-300,s:0.4,ry:0,o:0,zi:0};
+    slide.style.transform='translateX('+p.x+'%) translateZ('+p.z+'px) scale('+p.s+') rotateY('+p.ry+'deg)';
+    slide.style.opacity=p.o;
+    slide.style.zIndex=p.zi;
+    slide.style.pointerEvents=p.o>0.5?'auto':'none';
+    if(p.o<0.5){
+      slide.classList.remove('slide-active');
+      var img=slide.querySelector('img'); /* null-checked: not every slide is guaranteed to contain an <img> */
+      if(img) img.style.transform='';
+    }else if(p.o>=1){
+      slide.classList.add('slide-active');
+    }
+  }
+
+  function update(){
+    if(!total) return; /* safety net: nothing to render if slides disappeared */
+    var pos=getPos();
+    var c=current;
+    var p1=(c-1+total)%total;
+    var n1=(c+1)%total;
+    var p2=(c-2+total)%total;
+    var n2=(c+2)%total;
+
+    for(var i=0;i<total;i++){
+      var p;
+      if(i===c) p=pos.active;
+      else if(i===p1) p=isMobile?pos.other:pos.adjL;
+      else if(i===n1) p=isMobile?pos.other:pos.adjR;
+      else if(i===p2) p=isMobile?pos.other:pos.farL;
+      else if(i===n2) p=isMobile?pos.other:pos.farR;
+      else p=pos.hidden;
+      applyStyle(slides[i],p); /* applyStyle() itself now tolerates a missing p, slide, or img — see fix above */
+    }
+    if(indicator) indicator.textContent=String(c+1).padStart(2,'0'); /* null-checked: indicator markup could be edited/removed independently of the slider script */
+    for(var d=0;d<dots.length;d++){
+      dots[d].classList.toggle('active',d===c);
+      dots[d].setAttribute('aria-selected',d===c?'true':'false');
+    }
+  }
+
+  function go(index){
+    if(locked||!total) return;
+    locked=true;
+    /* Out-of-range indexes (negative, too large, NaN) are always wrapped safely into [0, total-1] */
+    var safeIndex=Number.isFinite(index)?index:0;
+    current=((safeIndex%total)+total)%total;
+    update();
+    resetProgress();
+    setTimeout(function(){locked=false},850);
+  }
+
+  function nextSlide(){go(current+1)}
+  function prevSlide(){go(current-1)}
+
+  /* Progress bar */
+  function resetProgress(){
+    progressFill.classList.remove('running');
+    progressFill.style.width='0%';
+    void progressFill.offsetWidth;
+    progressFill.classList.add('running');
+  }
+
+  /* Auto play */
+  function startAuto(){
+    stopAuto();
+    resetProgress();
+    autoTimer=setInterval(nextSlide,5000);
+  }
+  function stopAuto(){clearInterval(autoTimer)}
+
+  /* Controls */
+  viewport.querySelector('.slider-next').addEventListener('click',function(){startAuto();nextSlide()});
+  viewport.querySelector('.slider-prev').addEventListener('click',function(){startAuto();prevSlide()});
+  dots.forEach(function(d){
+    d.addEventListener('click',function(){startAuto();go(+d.getAttribute('data-index'))});
+  });
+
+  /* Keyboard */
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){startAuto();nextSlide()}
+    if(e.key==='ArrowLeft'){startAuto();prevSlide()}
+  });
+
+  /* Touch swipe */
+  var sx=0,sy=0;
+  container.addEventListener('touchstart',function(e){
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;
+  },{passive:true});
+  container.addEventListener('touchend',function(e){
+    var dx=sx-e.changedTouches[0].clientX;
+    var dy=sy-e.changedTouches[0].clientY;
+    if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>50){
+      startAuto();dx>0?nextSlide():prevSlide();
+    }
+  });
+
+  /* Mouse 3D tilt + parallax (desktop only) */
+  if(!isTouch&&!isMobile){
+    container.addEventListener('mousemove',function(e){
+      var rect=container.getBoundingClientRect();
+      var mx=(e.clientX-rect.left)/rect.width-0.5;
+      var my=(e.clientY-rect.top)/rect.height-0.5;
+      var active=slides[current];
+      if(!active) return;
+      active.style.transform='translateX(0) translateZ(0) scale(1) rotateY('+mx*6+'deg) rotateX('+(-my*5)+'deg)';
+      var img=active.querySelector('img');
+      if(img) img.style.transform='scale(1.06) translate('+(-mx*12)+'px,'+(-my*12)+'px)';
+      /* Subtle parallax on adjacent slides */
+      var p1=(current-1+total)%total;
+      var n1=(current+1)%total;
+      var pos=getPos();
+      /* Guard: the window may have been resized past the mobile breakpoint since
+         this listener was bound, in which case pos has no adjL/adjR — skip the
+         parallax rather than crash on undefined.x. */
+      if(pos.adjL&&pos.adjR&&slides[p1]&&slides[n1]){
+        slides[p1].style.transform='translateX('+pos.adjL.x+'%) translateZ('+pos.adjL.z+'px) scale('+pos.adjL.s+') rotateY('+(pos.adjL.ry+mx*3)+'deg)';
+        slides[n1].style.transform='translateX('+pos.adjR.x+'%) translateZ('+pos.adjR.z+'px) scale('+pos.adjR.s+') rotateY('+(pos.adjR.ry+mx*3)+'deg)';
+      }
+    });
+    container.addEventListener('mouseenter',function(){stopAuto()});
+    container.addEventListener('mouseleave',function(){update();startAuto()});
+  }else{
+    /* On touch, pause auto-play on touch, resume after delay */
+    container.addEventListener('touchstart',function(){stopAuto()},{passive:true});
+    container.addEventListener('touchend',function(){
+      setTimeout(startAuto,3000);
+    });
+  }
+
+  /* Handle resize */
+  var resizeTimer;
+  window.addEventListener('resize',function(){
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(function(){
+      isMobile=window.innerWidth<768;
+      if(isMobile) container.classList.remove('floating');
+      else container.classList.add('floating');
+      update();
+    },200);
+  });
+
+  /* Initialize */
+  if(!isMobile) container.classList.add('floating');
+  else container.classList.remove('floating');
+  update();
+  startAuto();
+}catch(err){
+  /* If the slider fails on a particular device, fail silently instead of
+     breaking scroll reveal, counters, the contact form and footer below. */
+  console.warn('Hero slider could not initialize:',err);
+}
+})();
+
+/* ═══════════════ SCROLL REVEAL ═══════════════ */
+var revealObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.12,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){revealObs.observe(el)});
+
+/* ═══════════════ ANIMATED COUNTERS ═══════════════ */
+var countersStarted=false;
+var counterObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting&&!countersStarted){
+      countersStarted=true;
+      counterObs.disconnect();
+      document.querySelectorAll('.counter-number').forEach(function(c){
+        var target=+c.getAttribute('data-target');
+        var dur=2000;
+        var start=performance.now();
+        function step(now){
+          var p=Math.min((now-start)/dur,1);
+          var eased=1-Math.pow(1-p,4);
+          c.textContent=Math.round(target*eased)+'+';
+          if(p<1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+  });
+},{threshold:0.4});
+document.querySelectorAll('.about-counters').forEach(function(el){counterObs.observe(el)});
+
+/* ═══════════════ PHONE LINK ═══════════════ */
+/* Why the "Failed to launch 'tel:+998...'" warning happened:
+   desktop browsers/OSes with no registered phone-call handler still let the
+   <a href="tel:..."> navigation attempt fire, and the browser logs a warning
+   when it can't find an app to open the tel: scheme. Real phones handle
+   tel: links natively and should keep doing exactly that — so instead of
+   touching the href (which would break it on mobile), we only intercept the
+   click on non-touch devices and copy the number to the clipboard instead of
+   letting the browser attempt (and fail) the navigation. */
+(function(){
+  var phoneLink=document.querySelector('a[href^="tel:"]');
+  if(!phoneLink) return;
+  var isTouchDevice='ontouchstart' in window||navigator.maxTouchPoints>0;
+  if(isTouchDevice) return; /* real phones: leave native tel: behavior untouched */
+
+  phoneLink.addEventListener('click',function(e){
+    e.preventDefault();
+    var number=phoneLink.getAttribute('href').replace('tel:','');
+    var valueEl=phoneLink.querySelector('.contact-method-text strong');
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(number).catch(function(){/* clipboard permission denied: no-op, link text is still visible */});
+    }
+    if(valueEl){
+      var original=valueEl.textContent;
+      var lang=document.documentElement.getAttribute('lang');
+      valueEl.textContent=lang==='en'?'Copied!':'Nusxalandi!';
+      setTimeout(function(){valueEl.textContent=original},1600);
+    }
+  });
+})();
+
+/* ═══════════════ CONTACT FORM → TELEGRAM ═══════════════ */
+var TELEGRAM_USERNAME='lazizztwo';
+var contactFormEl=document.getElementById('contactForm');
+var formErrorEl=document.getElementById('formError');
+if(contactFormEl){
+  contactFormEl.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nameVal=document.getElementById('contactName').value.trim();
+    var messageVal=document.getElementById('contactMessage').value.trim();
+    if(!nameVal||!messageVal){
+      if(formErrorEl) formErrorEl.style.display='block';
+      return;
+    }
+    if(formErrorEl) formErrorEl.style.display='none';
+    /* No backend: hand the visitor straight to Telegram to continue the conversation there. */
+    window.open('https://t.me/'+TELEGRAM_USERNAME,'_blank','noopener,noreferrer');
+    contactFormEl.reset();
+  });
+}
+
+/* ═══════════════ FOOTER YEAR ═══════════════ */
+var footerYearEl=document.getElementById('footerYear');
+if(footerYearEl) footerYearEl.textContent=new Date().getFullYear();
+
+/* ═══════════════ SMOOTH SCROLL ═══════════════ */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var hash=this.getAttribute('href');
+    if(!hash||hash.length<2) return;
+    var t=document.querySelector(hash);
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>
